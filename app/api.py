@@ -1,0 +1,42 @@
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from typing import List, Any
+import os
+
+from app.statistics import calculate_mode, StatisticsError
+
+app = FastAPI(title="Statistical Mode Toolkit API")
+
+# Define request/response models
+class DataInput(BaseModel):
+    data: List[Any]
+
+class ModeOutput(BaseModel):
+    modes: List[Any]
+    count: int
+
+@app.post("/api/mode", response_model=ModeOutput)
+async def get_mode(input_data: DataInput):
+    try:
+        modes = calculate_mode(input_data.data)
+        return ModeOutput(modes=modes, count=len(modes))
+    except (StatisticsError, TypeError) as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail="An internal server error occurred.")
+
+# Serve the UI
+# We'll create the 'static' directory and put 'index.html' there
+@app.get("/")
+async def read_index():
+    return FileResponse("static/index.html")
+
+# Mount static files (for css/js if separated)
+if os.path.exists("static"):
+    app.mount("/static", StaticFiles(directory="static"), name="static")
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

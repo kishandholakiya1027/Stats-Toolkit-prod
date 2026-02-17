@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mode Toolkit | Premium Statistics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #10b981;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.1) 0, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            backdrop-filter: blur(12px);
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        textarea {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            color: white;
+            font-size: 1rem;
+            resize: none;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        button {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-title {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        #error {
+            margin-top: 1.5rem;
+            color: var(--error);
+            font-size: 0.9rem;
+            text-align: center;
+            display: none;
+        }
+
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Mode Toolkit</h1>
+        <p class="subtitle">Calculate statistical mode(s) instantly.</p>
+
+        <div class="input-group">
+            <label for="dataInput">Enter data (comma-separated)</label>
+            <textarea id="dataInput" rows="4" placeholder="e.g. 1, 2, 2, 3, apple, banana, apple"></textarea>
+        </div>
+
+        <button id="calcBtn">
+            <span class="btn-text">Calculate Mode</span>
+            <div class="loader" id="loader"></div>
+        </button>
+
+        <div id="error"></div>
+
+        <div id="result">
+            <div class="result-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Most Frequent Value(s)
+            </div>
+            <div class="result-value" id="modeResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('calcBtn');
+        const input = document.getElementById('dataInput');
+        const resultDiv = document.getElementById('result');
+        const modeResult = document.getElementById('modeResult');
+        const errorDiv = document.getElementById('error');
+        const loader = document.getElementById('loader');
+        const btnText = document.querySelector('.btn-text');
+
+        btn.addEventListener('click', async () => {
+            const rawValue = input.value.trim();
+            if (!rawValue) {
+                showError("Please enter some data first.");
+                return;
+            }
+
+            const data = rawValue.split(',').map(item => {
+                const trimmed = item.trim();
+                // Try to parse as number if possible
+                if (trimmed === "") return null;
+                const num = Number(trimmed);
+                return isNaN(num) ? trimmed : num;
+            }).filter(item => item !== null);
+
+            if (data.length === 0) {
+                showError("Invalid input format.");
+                return;
+            }
+
+            setLoading(true);
+            try {
+                const response = await fetch('/api/mode', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showResult(result.modes);
+                } else {
+                    showError(result.detail || "Something went wrong.");
+                }
+            } catch (err) {
+                showError("Failed to connect to the server.");
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        function setLoading(isLoading) {
+            btn.disabled = isLoading;
+            loader.style.display = isLoading ? 'block' : 'none';
+            btnText.style.display = isLoading ? 'none' : 'block';
+            errorDiv.style.display = 'none';
+        }
+
+        function showResult(modes) {
+            resultDiv.style.display = 'block';
+            modeResult.textContent = modes.join(', ');
+            errorDiv.style.display = 'none';
+        }
+
+        function showError(msg) {
+            resultDiv.style.display = 'none';
+            errorDiv.style.display = 'block';
+            errorDiv.textContent = msg;
+        }
+
+        // Clear error on input
+        input.addEventListener('input', () => {
+            errorDiv.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

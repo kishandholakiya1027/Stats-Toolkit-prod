@@ -16,11 +16,15 @@ A robust, production-ready Python library for statistical calculations, starting
 document/
 ├── app/
 │   ├── __init__.py
-│   └── statistics.py    # Core logic & custom exceptions
+│   ├── statistics.py    # Core logic & custom exceptions
+│   └── api.py           # FastAPI backend
+├── static/
+│   └── index.html       # Premium Web UI (HTML/CSS/JS)
 ├── tests/
 │   ├── __init__.py
-│   └── test_statistics.py # Comprehensive test suite
-├── main.py              # Demo script (how to use)
+│   ├── test_statistics.py # Unit tests for core logic
+│   └── test_api.py        # Integration tests for API
+├── main.py              # CLI Demo script
 ├── requirements.txt     # Project dependencies
 ├── .gitignore           # Python-specific ignore rules
 └── README.md            # You are here!
@@ -45,8 +49,14 @@ pip install -r requirements.txt
 
 ## 🏃 Running the Project
 
-### Run the Demo
-See the library in action with various datasets:
+### Start the Web UI
+Launch the premium web interface:
+```bash
+python3 -m app.api
+```
+The application will be available at [http://localhost:8000](http://localhost:8000).
+
+### Run the CLI Demo
 ```bash
 python3 main.py
 ```
