@@ -234,6 +234,28 @@
             </div>
             <div class="result-value" id="modeResult"></div>
         </div>
+
+        <div class="ai-query-section"
+            style="margin-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            <div class="result-title" style="color: #818cf8; margin-bottom: 1rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                AI Insights (BETA)
+            </div>
+            <div class="input-group">
+                <input type="text" id="aiPrompt" placeholder="Ask about your data... (e.g. 'how many apple?')"
+                    style="width: 100%; background: rgba(15, 23, 42, 0.6); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem; color: white; outline: none; transition: border-color 0.3s;">
+            </div>
+            <button id="aiBtn" class="ai-button">
+                <span class="ai-btn-text">Ask AI</span>
+                <div class="loader" id="aiLoader"></div>
+            </button>
+            <div id="aiResult"
+                style="margin-top: 1rem; color: var(--text-muted); font-style: italic; font-size: 0.95rem; line-height: 1.5; display: none; padding: 1rem; background: rgba(99, 102, 241, 0.05); border-radius: 12px; border-left: 3px solid var(--primary);">
+            </div>
+        </div>
     </div>
 
     <script>
@@ -245,23 +267,29 @@
         const loader = document.getElementById('loader');
         const btnText = document.querySelector('.btn-text');
 
-        btn.addEventListener('click', async () => {
-            const rawValue = input.value.trim();
-            if (!rawValue) {
-                showError("Please enter some data first.");
-                return;
-            }
+        // AI Query Elements
+        const aiBtn = document.getElementById('aiBtn');
+        const aiPrompt = document.getElementById('aiPrompt');
+        const aiResult = document.getElementById('aiResult');
+        const aiLoader = document.getElementById('aiLoader');
+        const aiBtnText = document.querySelector('.ai-btn-text');
 
-            const data = rawValue.split(',').map(item => {
+        function parseData() {
+            const rawValue = input.value.trim();
+            if (!rawValue) return null;
+
+            return rawValue.split(',').map(item => {
                 const trimmed = item.trim();
-                // Try to parse as number if possible
                 if (trimmed === "") return null;
                 const num = Number(trimmed);
                 return isNaN(num) ? trimmed : num;
             }).filter(item => item !== null);
+        }
 
-            if (data.length === 0) {
-                showError("Invalid input format.");
+        btn.addEventListener('click', async () => {
+            const data = parseData();
+            if (!data) {
+                showError("Please enter some data first.");
                 return;
             }
 
@@ -287,11 +315,54 @@
             }
         });
 
+        aiBtn.addEventListener('click', async () => {
+            const data = parseData();
+            const prompt = aiPrompt.value.trim();
+
+            if (!data) {
+                showError("Please enter some data first.");
+                return;
+            }
+            if (!prompt) {
+                aiResult.style.display = 'block';
+                aiResult.textContent = "Please enter a question for the AI.";
+                return;
+            }
+
+            setAiLoading(true);
+            try {
+                const response = await fetch('/api/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data, prompt })
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                    aiResult.style.display = 'block';
+                    aiResult.textContent = result.answer;
+                } else {
+                    showError(result.detail || "AI failed to process the query.");
+                }
+            } catch (err) {
+                showError("Failed to connect to the server.");
+            } finally {
+                setAiLoading(false);
+            }
+        });
+
         function setLoading(isLoading) {
             btn.disabled = isLoading;
             loader.style.display = isLoading ? 'block' : 'none';
             btnText.style.display = isLoading ? 'none' : 'block';
             errorDiv.style.display = 'none';
+        }
+
+        function setAiLoading(isLoading) {
+            aiBtn.disabled = isLoading;
+            aiLoader.style.display = isLoading ? 'block' : 'none';
+            aiBtnText.style.display = isLoading ? 'none' : 'block';
+            if (isLoading) aiResult.style.display = 'none';
         }
 
         function showResult(modes) {

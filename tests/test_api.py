@@ -24,3 +24,13 @@ def test_api_root():
     response = client.get("/")
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
+
+def test_api_query():
+    response = client.post("/api/query", json={"data": [1, 1, 2], "prompt": "What is the mode?"})
+    assert response.status_code == 200
+    assert "most frequent item is '1'" in response.json()["answer"]
+
+def test_api_query_empty():
+    response = client.post("/api/query", json={"data": [], "prompt": "mode?"})
+    assert response.status_code == 200
+    assert "dataset is empty" in response.json()["answer"]

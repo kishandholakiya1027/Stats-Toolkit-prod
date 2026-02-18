@@ -17,6 +17,13 @@ class ModeOutput(BaseModel):
     modes: List[Any]
     count: int
 
+class QueryInput(BaseModel):
+    data: List[Any]
+    prompt: str
+
+class QueryOutput(BaseModel):
+    answer: str
+
 @app.post("/api/mode", response_model=ModeOutput)
 async def get_mode(input_data: DataInput):
     try:
@@ -26,6 +33,15 @@ async def get_mode(input_data: DataInput):
         raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail="An internal server error occurred.")
+
+@app.post("/api/query", response_model=QueryOutput)
+async def query_dataset(input_data: QueryInput):
+    try:
+        from app.statistics import process_prompt
+        answer = process_prompt(input_data.data, input_data.prompt)
+        return QueryOutput(answer=answer)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail="An error occurred while processing your query.")
 
 # Serve the UI
 # We'll create the 'static' directory and put 'index.html' there
