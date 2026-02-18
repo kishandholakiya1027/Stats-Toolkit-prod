@@ -34,3 +34,11 @@ def test_api_query_empty():
     response = client.post("/api/query", json={"data": [], "prompt": "mode?"})
     assert response.status_code == 200
     assert "dataset is empty" in response.json()["answer"]
+
+def test_api_stats():
+    response = client.post("/api/stats", json={"data": [1, 2, 3]})
+    assert response.status_code == 200
+    res = response.json()
+    assert res["mean"] == 2.0
+    assert res["median"] == 2.0
+    assert res["size"] == 3

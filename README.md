@@ -5,10 +5,11 @@ A robust, production-ready Python library for statistical calculations, starting
 ## 🚀 Features
 
 - **Multimodal Support**: Returns all values that appear with maximum frequency.
-- **Data Agnostic**: works with numbers, strings, or any hashable Python objects.
+- **Descriptive Statistics**: Calculate Mean, Median, Variance, and Standard Deviation.
+- **AI Insights**: Ask natural language questions about your dataset.
+- **Data Agnostic**: Works with numbers, strings, or mixed sets (for mode/count).
 - **Robust Error Handling**: Specific exceptions for empty datasets or invalid types.
-- **High Performance**: $O(n)$ time complexity using `collections.Counter`.
-- **Fully Tested**: 100% branch coverage with edge cases.
+- **Fully Tested**: 100% test pass rate with coverage for edge cases.
 
 ## 📁 Project Structure
 
@@ -70,19 +71,24 @@ python3 -m pytest
 ## 📖 Usage Example
 
 ```python
-from app.statistics import calculate_mode
+from app.statistics import calculate_all_stats
 
-# Single mode
-calculate_mode([1, 2, 2, 3]) # -> [2]
+# Get all metrics at once
+data = [1, 2, 2, 3]
+stats = calculate_all_stats(data)
+# stats = {
+#     "mean": 2.0,
+#     "median": 2.0,
+#     "modes": [2],
+#     "std_dev": 0.816,
+#     "size": 4,
+#     ...
+# }
 
-# Multimodal (Multiple modes)
-calculate_mode(["A", "A", "B", "B", "C"]) # -> ["A", "B"]
-
-# Error Handling
-try:
-    calculate_mode([])
-except Exception as e:
-    print(e) # "Cannot calculate mode of an empty dataset."
+# Natural Language Query (AI Insights)
+from app.statistics import process_prompt
+answer = process_prompt(data, "What is the average?")
+# answer = "The arithmetic mean (average) is 2.00."
 ```
 
 ## 🧪 Development

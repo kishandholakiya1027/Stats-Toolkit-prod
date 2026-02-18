@@ -5,7 +5,11 @@ from pydantic import BaseModel
 from typing import List, Any
 import os
 
-from app.statistics import calculate_mode, StatisticsError
+from app.statistics import (
+    calculate_mode, 
+    calculate_all_stats,
+    StatisticsError
+)
 
 app = FastAPI(title="Statistical Mode Toolkit API")
 
@@ -24,6 +28,15 @@ class QueryInput(BaseModel):
 class QueryOutput(BaseModel):
     answer: str
 
+class StatsOutput(BaseModel):
+    size: int
+    unique_count: int
+    modes: List[Any] = None
+    mean: float = None
+    median: float = None
+    variance: float = None
+    std_dev: float = None
+
 @app.post("/api/mode", response_model=ModeOutput)
 async def get_mode(input_data: DataInput):
     try:
@@ -31,8 +44,15 @@ async def get_mode(input_data: DataInput):
         return ModeOutput(modes=modes, count=len(modes))
     except (StatisticsError, TypeError) as e:
         raise HTTPException(status_code=400, detail=str(e))
-    except Exception as e:
+    except Exception:
         raise HTTPException(status_code=500, detail="An internal server error occurred.")
+
+@app.post("/api/stats", response_model=StatsOutput)
+async def get_all_stats(input_data: DataInput):
+    try:
+        return calculate_all_stats(input_data.data)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to calculate stats: {str(e)}")
 
 @app.post("/api/query", response_model=QueryOutput)
 async def query_dataset(input_data: QueryInput):
