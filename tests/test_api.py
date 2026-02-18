@@ -42,3 +42,7 @@ def test_api_stats():
     assert res["mean"] == 2.0
     assert res["median"] == 2.0
     assert res["size"] == 3
+    # IQR for [1, 2, 3]: Q1=1.5, Q3=2.5, IQR=1.0
+    assert res["iqr"] == 1.0
+    assert res["min"] == 1.0
+    assert res["max"] == 3.0

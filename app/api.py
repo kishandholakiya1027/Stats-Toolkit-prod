@@ -36,6 +36,11 @@ class StatsOutput(BaseModel):
     median: float = None
     variance: float = None
     std_dev: float = None
+    min: float = None
+    max: float = None
+    q1: float = None
+    q3: float = None
+    iqr: float = None
 
 @app.post("/api/mode", response_model=ModeOutput)
 async def get_mode(input_data: DataInput):

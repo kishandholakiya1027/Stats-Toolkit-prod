@@ -76,6 +76,42 @@ def calculate_std_dev(data: List[Any]) -> float:
     """Calculates the sample standard deviation of a dataset."""
     return math.sqrt(calculate_variance(data))
 
+def calculate_percentile(data: List[Any], percentile: float) -> float:
+    """
+    Calculates the P-th percentile of a dataset (0 <= P <= 100).
+    Uses linear interpolation (similar to numpy.percentile default).
+    """
+    numeric_data = sorted(_ensure_numeric(data, "percentile"))
+    if not numeric_data:
+        raise StatisticsError("Cannot calculate percentile of an empty dataset.")
+    if not (0 <= percentile <= 100):
+        # We raise StatisticsError or ValueError? 
+        # For consistency with other generic errors, maybe keep it simple, 
+        # but ValueError is more appropriate for invalid arg.
+        raise ValueError("Percentile must be between 0 and 100.")
+
+    n = len(numeric_data)
+    if n == 1:
+        return numeric_data[0]
+
+    # Index in 0-based array
+    k = (n - 1) * (percentile / 100)
+    f = math.floor(k)
+    c = math.ceil(k)
+    
+    if f == c:
+        return numeric_data[int(k)]
+    
+    d0 = numeric_data[int(f)] * (c - k)
+    d1 = numeric_data[int(c)] * (k - f)
+    return d0 + d1
+
+def calculate_iqr(data: List[Any]) -> float:
+    """Calculates the Interquartile Range (IQR) of a dataset."""
+    q1 = calculate_percentile(data, 25)
+    q3 = calculate_percentile(data, 75)
+    return q3 - q1
+
 def calculate_all_stats(data: List[Any]) -> Dict[str, Any]:
     """Calculates all available statistical metrics for a dataset."""
     stats = {
@@ -95,8 +131,17 @@ def calculate_all_stats(data: List[Any]) -> Dict[str, Any]:
         stats["median"] = calculate_median(data)
         stats["variance"] = calculate_variance(data)
         stats["std_dev"] = calculate_std_dev(data)
-    except StatisticsError:
+        
+        # New Metrics
+        stats["min"] = min(data)
+        stats["max"] = max(data)
+        stats["q1"] = calculate_percentile(data, 25)
+        stats["q3"] = calculate_percentile(data, 75)
+        stats["iqr"] = stats["q3"] - stats["q1"]
+        
+    except (StatisticsError, ValueError):
         stats["mean"] = stats["median"] = stats["variance"] = stats["std_dev"] = None
+        stats["min"] = stats["max"] = stats["q1"] = stats["q3"] = stats["iqr"] = None
         
     return stats
 
@@ -134,7 +179,7 @@ def process_prompt(data: List[Any], prompt: str) -> str:
         return f"There are {unique_count} unique items in this dataset."
 
     # Check for dataset size
-    if any(word in prompt_low for word in ["size", "total items", "total count", "many items"]):
+    if any(word in prompt_low for word in ["size", "total items", "total count", "many items", "length", "lenth", "number of items"]):
         return f"The dataset contains a total of {len(data)} items."
 
     # Check for specific value counts
@@ -183,7 +228,7 @@ def process_prompt(data: List[Any], prompt: str) -> str:
             return str(e)
 
     # Check for distribution/all stats
-    if any(word in prompt_low for word in ["all stats", "summary", "overview", "distribution"]):
+    if any(word in prompt_low for word in ["all stats", "summary", "overview", "distribution", "summey"]):
         stats = calculate_all_stats(data)
         res = [f"Dataset Summary ({stats['size']} items):"]
         if stats['mean'] is not None:
@@ -193,6 +238,52 @@ def process_prompt(data: List[Any], prompt: str) -> str:
         res.append(f"- Unique items: {stats['unique_count']}")
         if stats['modes']:
             res.append(f"- Mode(s): {', '.join(map(str, stats['modes']))}")
+        if stats.get('iqr') is not None:
+            res.append(f"- IQR: {stats['iqr']:.2f} (Q1: {stats['q1']:.2f}, Q3: {stats['q3']:.2f})")
         return "\n".join(res)
 
-    return "I'm not sure how to answer that yet. I currently understand questions about mean, median, mode, standard deviation, and general summaries."
+    # Check for IQR / Quartiles
+    if "iqr" in prompt_low or "interquartile range" in prompt_low:
+        try:
+            val = calculate_iqr(data)
+            return f"The Interquartile Range (IQR) is {val:.2f}."
+        except StatisticsError as e:
+            return str(e)
+
+    if "quartile" in prompt_low:
+        try:
+            q1 = calculate_percentile(data, 25)
+            q2 = calculate_percentile(data, 50)
+            q3 = calculate_percentile(data, 75)
+            return f"The quartiles are: Q1={q1:.2f}, Q2={q2:.2f} (Median), Q3={q3:.2f}."
+        except StatisticsError as e:
+            return str(e)
+            
+    # Check for specific percentile
+    if "percentile" in prompt_low:
+        # Simple extraction of number from string like "90th percentile" or "percentile 90"
+        import re
+        match = re.search(r'(\d+)', prompt)
+        if match:
+            p = float(match.group(1))
+            try:
+                val = calculate_percentile(data, p)
+                return f"The {p}th percentile is {val:.2f}."
+            except (StatisticsError, ValueError) as e:
+                return str(e)
+        return "Please specify which percentile you want (e.g., '90th percentile')."
+
+    # Help / Commands
+    if any(word in prompt_low for word in ["help", "commands", "what can you do", "features"]):
+        return (
+            "I can calculate statistics for you. Try asking about:\n"
+            "- Mean, Median, Mode\n"
+            "- Standard Deviation, Variance, IQR\n"
+            "- Percentiles (e.g. '90th percentile')\n"
+            "- Quartiles\n"
+            "- Count (e.g. 'how many 5?')\n"
+            "- Size/Length\n"
+            "- Summary/All Stats"
+        )
+
+    return "I'm not sure how to answer that yet. I understand questions about mean, median, mode, standard deviation, quartiles, and general summaries. Try typing 'help' to see what I can do."

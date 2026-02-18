@@ -4,60 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stats Toolkit | Premium Analytics</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <title>Statistical Analysis Toolkit</title>
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --bg: #0f172a;
+            --bg-color: #020617;
             --card-bg: rgba(30, 41, 59, 0.7);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #10b981;
-            --error: #ef4444;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --accent-primary: #0ea5e9;
+            --accent-secondary: #d946ef;
+            --accent-tertiary: #f59e0b;
+            --glass-border: rgba(255, 255, 255, 0.1);
         }
 
         body {
-            background-color: var(--bg);
-            background-image:
-                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.1) 0, transparent 50%);
-            color: var(--text-main);
-            min-height: 100vh;
+            font-family: 'Outfit', 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0f172a, #020617),
+                radial-gradient(circle at bottom right, #1e1b4b, #020617);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 2rem 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 2rem;
+            min-height: 100vh;
         }
 
         .container {
-            width: 100%;
-            max-width: 600px;
-            backdrop-filter: blur(12px);
+            width: 90%;
+            max-width: 900px;
             background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
             border-radius: 24px;
-            padding: 2.5rem;
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            animation: fadeIn 0.8s ease-out;
-            max-height: 90vh;
-            overflow-y: auto;
+            animation: slideUp 0.6s ease-out;
         }
 
-        @keyframes fadeIn {
+        @keyframes slideUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(30px);
             }
 
             to {
@@ -67,178 +55,155 @@
         }
 
         h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
+            font-size: 3.5rem;
             margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #818cf8, #34d399);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-align: center;
         }
 
         p.subtitle {
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 2.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
             font-size: 1.1rem;
+            opacity: 0.8;
         }
 
         .input-group {
             margin-bottom: 2rem;
+            text-align: left;
         }
 
         label {
             display: block;
             margin-bottom: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 500;
+            color: var(--accent-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
 
-        textarea {
+        input[type="text"] {
             width: 100%;
-            background: rgba(15, 23, 42, 0.6);
-            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 1.25rem;
             border-radius: 12px;
-            padding: 1rem;
+            border: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.8);
             color: white;
             font-size: 1rem;
-            resize: none;
-            transition: all 0.3s ease;
             outline: none;
+            transition: all 0.3s;
         }
 
-        textarea:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        input[type="text"]:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.2);
+            background: rgba(15, 23, 42, 1);
         }
 
         button {
-            width: 100%;
-            background: var(--primary);
-            color: white;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             border: none;
-            padding: 1rem;
+            padding: 1rem 3rem;
             border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: 600;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
             cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 15px -3px rgba(217, 70, 239, 0.3);
         }
 
         button:hover {
-            background: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(217, 70, 239, 0.4);
         }
 
-        button:active {
-            transform: translateY(0);
-        }
-
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            margin-top: 2rem;
+        .results {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            text-align: left;
             display: none;
-            animation: slideUp 0.4s ease-out;
         }
 
-        .stat-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+        .ai-insight-box {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(217, 70, 239, 0.1));
+            padding: 1.5rem;
             border-radius: 16px;
-            padding: 1.25rem;
-            transition: all 0.3s ease;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
         }
 
-        .stat-card:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(99, 102, 241, 0.3);
-            transform: translateY(-2px);
+        .ai-insight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary));
         }
 
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            font-weight: 600;
+        .stats-table-container {
+            background: rgba(30, 41, 59, 0.4);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            color: var(--accent-primary);
+            font-size: 0.9rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
+            padding: 1rem;
+            border-bottom: 1px solid #334155;
         }
 
-        .stat-value {
-            font-size: 1.25rem;
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .metric-name {
             font-weight: 700;
-            color: white;
+            color: var(--text-secondary);
         }
 
-        .stat-value.small {
-            font-size: 1rem;
-            word-break: break-all;
+        .metric-value {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-secondary);
+            text-align: right;
+            font-size: 1.1rem;
         }
 
-        @keyframes slideUp {
+        .results.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: scale(0.95);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .result-title {
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .result-value {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-        }
-
-        #error {
-            margin-top: 1.5rem;
-            color: var(--error);
-            font-size: 0.9rem;
-            text-align: center;
-            display: none;
-        }
-
-        .loader {
-            width: 20px;
-            height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 1s linear infinite;
-            display: none;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
+                transform: scale(1);
             }
         }
     </style>
@@ -247,233 +212,244 @@
 <body>
     <div class="container">
         <h1>Stats Toolkit</h1>
-        <p class="subtitle">Complete dataset analytics at your fingertips.</p>
+        <p class="subtitle">Advanced statistical analysis with AI insights</p>
 
         <div class="input-group">
-            <label for="dataInput">Enter data (comma-separated)</label>
-            <textarea id="dataInput" rows="4" placeholder="e.g. 1, 2, 2, 3, apple, banana, apple"></textarea>
+            <label>Input Dataset (comma separated)</label>
+            <input type="text" id="dataInput" placeholder="e.g. 6.9, 7.2, 5.8, 8.1, 7.0">
         </div>
 
-        <button id="calcBtn">
-            <span class="btn-text">Analyze Dataset</span>
-            <div class="loader" id="loader"></div>
-        </button>
-
-        <div id="error"></div>
-
-        <div class="stats-grid" id="statsGrid">
-            <div class="stat-card">
-                <div class="stat-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M12 20v-6M6 20V10M18 20V4"></path>
-                    </svg>
-                    Mean
-                </div>
-                <div class="stat-value" id="meanVal">-</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="12" y1="3" x2="12" y2="21"></line>
-                    </svg>
-                    Median
-                </div>
-                <div class="stat-value" id="medianVal">-</div>
-            </div>
-            <div class="stat-card" style="grid-column: span 2;">
-                <div class="stat-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                    </svg>
-                    Mode(s)
-                </div>
-                <div class="stat-value small" id="modeVal">-</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="4 7 4 4 20 4 20 7"></polyline>
-                        <line x1="9" y1="20" x2="15" y2="20"></line>
-                        <line x1="12" y1="4" x2="12" y2="20"></line>
-                    </svg>
-                    Std Dev
-                </div>
-                <div class="stat-value" id="stdDevVal">-</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path
-                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
-                        </path>
-                    </svg>
-                    Size
-                </div>
-                <div class="stat-value" id="sizeVal">-</div>
-            </div>
+        <div class="input-group">
+            <label>AI Query (Optional)</label>
+            <input type="text" id="promptInput" placeholder="e.g. summarize this data">
         </div>
 
-        <div class="ai-query-section"
-            style="margin-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
-            <div class="result-title" style="color: #818cf8; margin-bottom: 1rem;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                AI Insights (BETA)
-            </div>
-            <div class="input-group">
-                <input type="text" id="aiPrompt" placeholder="Ask about your data... (e.g. 'how many apple?')"
-                    style="width: 100%; background: rgba(15, 23, 42, 0.6); border: 2px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 1rem; color: white; outline: none; transition: border-color 0.3s;">
-            </div>
-            <button id="aiBtn" class="ai-button">
-                <span class="ai-btn-text">Ask AI</span>
-                <div class="loader" id="aiLoader"></div>
-            </button>
-            <div id="aiResult"
-                style="margin-top: 1rem; color: var(--text-muted); font-style: italic; font-size: 0.95rem; line-height: 1.5; display: none; padding: 1rem; background: rgba(99, 102, 241, 0.05); border-radius: 12px; border-left: 3px solid var(--primary);">
-            </div>
+        <button onclick="analyzeData()">Analyze Dataset</button>
+
+        <div id="results" class="results">
+            <!-- Results will appear here -->
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        const btn = document.getElementById('calcBtn');
-        const input = document.getElementById('dataInput');
-        const statsGrid = document.getElementById('statsGrid');
-        const errorDiv = document.getElementById('error');
-        const loader = document.getElementById('loader');
-        const btnText = document.querySelector('.btn-text');
+        let myChart = null;
 
-        // Stat Elements
-        const meanVal = document.getElementById('meanVal');
-        const medianVal = document.getElementById('medianVal');
-        const modeVal = document.getElementById('modeVal');
-        const stdDevVal = document.getElementById('stdDevVal');
-        const sizeVal = document.getElementById('sizeVal');
+        async function analyzeData() {
+            const dataRaw = document.getElementById('dataInput').value;
+            const prompt = document.getElementById('promptInput').value;
+            const resultsDiv = document.getElementById('results');
 
-        // AI Query Elements
-        const aiBtn = document.getElementById('aiBtn');
-        const aiPrompt = document.getElementById('aiPrompt');
-        const aiResult = document.getElementById('aiResult');
-        const aiLoader = document.getElementById('aiLoader');
-        const aiBtnText = document.querySelector('.ai-btn-text');
-
-        function parseData() {
-            const rawValue = input.value.trim();
-            if (!rawValue) return null;
-
-            return rawValue.split(',').map(item => {
-                const trimmed = item.trim();
-                if (trimmed === "") return null;
-                const num = Number(trimmed);
-                return isNaN(num) ? trimmed : num;
-            }).filter(item => item !== null);
-        }
-
-        btn.addEventListener('click', async () => {
-            const data = parseData();
-            if (!data) {
-                showError("Please enter some data first.");
+            if (!dataRaw.trim()) {
+                alert("Please enter some data.");
                 return;
             }
 
-            setLoading(true);
+            // Remove square brackets if present (e.g. from copy-pasting JSON arrays)
+            const cleanData = dataRaw.replace(/[\[\]]/g, '');
+
+            const data = cleanData.split(',').map(s => {
+                const num = parseFloat(s.trim());
+                return isNaN(num) ? s.trim() : num;
+            });
+
+            resultsDiv.innerHTML = '<p style="text-align:center; opacity: 0.5;">Calculating statistical models...</p>';
+            resultsDiv.classList.add('active');
+
             try {
-                const response = await fetch('/api/stats', {
+                let html = '<h2 style="margin-top:0; margin-bottom: 2rem; font-weight: 800; color: #f8fafc;">Analysis Report</h2>';
+                let stats = null;
+                let aiResponseHtml = '';
+
+                // 2. Query (if prompt exists) - Process FIRST to show on top
+                if (prompt.trim()) {
+                    const queryRes = await fetch('/api/query', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ data, prompt })
+                    });
+
+                    if (queryRes.ok) {
+                        const queryData = await queryRes.json();
+                        aiResponseHtml = `
+                            <div class="ai-insight-box">
+                                <small style="color: var(--accent-primary); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">AI Smart Analysis</small>
+                                <p style="margin: 0.75rem 0 0 0; color: #f1f5f9; line-height: 1.6; font-size: 1.1rem;">${queryData.answer.replace(/\n/g, '<br>')}</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                // Append AI Insight block first
+                html += aiResponseHtml;
+
+                // 1. Get Stats
+                const statsRes = await fetch('/api/stats', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ data })
                 });
 
-                const result = await response.json();
+                if (statsRes.ok) {
+                    stats = await statsRes.json();
 
-                if (response.ok) {
-                    showResult(result);
-                } else {
-                    showError(result.detail || "Something went wrong.");
+                    // mimic pandas.describe() style table
+                    html += `
+                        <div class="stats-table-container">
+                            <h4 style="margin-top:0; margin-bottom:1.5rem; color: #f8fafc; font-weight: 700; display: flex; align-items: center; gap: 0.5rem;">
+                                <span style="width: 8px; height: 8px; background: var(--accent-secondary); border-radius: 50%;"></span>
+                                Descriptive Statistics
+                            </h4>
+                            <table>
+                                <tr><th>Metric</th><th style="text-align: right;">Value</th></tr>
+                                <tr><td class="metric-name">Sample Size (n)</td><td class="metric-value">${stats.size}</td></tr>
+                                <tr><td class="metric-name">Mean (Avg)</td><td class="metric-value">${stats.mean !== null ? stats.mean.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">Standard Deviation</td><td class="metric-value">${stats.std_dev !== null ? stats.std_dev.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">Minimum</td><td class="metric-value">${stats.min !== null ? stats.min.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">25th Percentile (Q1)</td><td class="metric-value">${stats.q1 !== null ? stats.q1.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">50th Percentile (Median)</td><td class="metric-value">${stats.median !== null ? stats.median.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">75th Percentile (Q3)</td><td class="metric-value">${stats.q3 !== null ? stats.q3.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">Maximum</td><td class="metric-value">${stats.max !== null ? stats.max.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">IQR</td><td class="metric-value">${stats.iqr !== null ? stats.iqr.toFixed(4) : 'N/A'}</td></tr>
+                                <tr><td class="metric-name">Mode(s)</td><td class="metric-value">${stats.modes ? stats.modes.join(', ') : 'N/A'}</td></tr>
+                            </table>
+                        </div>
+                    `;
+
+                    // Add Chart Container
+                    html += `
+                        <div style="margin-top: 3rem; background: rgba(15, 23, 42, 0.4); border-radius: 16px; padding: 1.5rem; border: 1px solid var(--glass-border);">
+                            <h4 style="margin-top:0; margin-bottom:1rem; color: #f8fafc;">Probability Density & Distribution</h4>
+                            <canvas id="distChart"></canvas>
+                        </div>
+                    `;
                 }
+
+                resultsDiv.innerHTML = html;
+
+                // Create Chart if stats exist and mean/std_dev are valid
+                if (stats && stats.mean !== null && stats.std_dev !== null) {
+                    renderChart(stats.mean, stats.std_dev, data);
+                }
+
             } catch (err) {
-                showError("Failed to connect to the server.");
-            } finally {
-                setLoading(false);
+                console.error(err);
+                resultsDiv.innerHTML = `<p style="color: var(--accent-secondary)">Analysis Error: ${err.message}</p>`;
             }
-        });
+        }
 
-        aiBtn.addEventListener('click', async () => {
-            const data = parseData();
-            const prompt = aiPrompt.value.trim();
+        function renderChart(mean, stdDev, rawData) {
+            const ctx = document.getElementById('distChart').getContext('2d');
 
-            if (!data) {
-                showError("Please enter some data first.");
-                return;
-            }
-            if (!prompt) {
-                aiResult.style.display = 'block';
-                aiResult.textContent = "Please enter a question for the AI.";
-                return;
-            }
+            // 1. Prepare Histogram Data (Binned)
+            const numericData = rawData.filter(v => typeof v === 'number').sort((a, b) => a - b);
+            if (numericData.length === 0) return;
 
-            setAiLoading(true);
-            try {
-                const response = await fetch('/api/query', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ data, prompt })
+            const min = Math.min(...numericData);
+            const max = Math.max(...numericData);
+            const range = max - min;
+            const binCount = Math.min(10, Math.max(5, Math.ceil(Math.sqrt(numericData.length)))); // Sturges' rule or min 5, max 10
+            const binWidth = range / binCount || 1;
+
+            const bins = new Array(binCount).fill(0);
+            const binLabels = [];
+
+            for (let i = 0; i < binCount; i++) {
+                const bMin = min + i * binWidth;
+                const bMax = min + (i + 1) * binWidth;
+                binLabels.push(((bMin + bMax) / 2).toFixed(2));
+
+                numericData.forEach(v => {
+                    if (i === binCount - 1) { // Include max value in the last bin
+                        if (v >= bMin && v <= bMax) bins[i]++;
+                    } else {
+                        if (v >= bMin && v < bMax) bins[i]++;
+                    }
                 });
-
-                const result = await response.json();
-                if (response.ok) {
-                    aiResult.style.display = 'block';
-                    aiResult.textContent = result.answer;
-                } else {
-                    showError(result.detail || "AI failed to process the query.");
-                }
-            } catch (err) {
-                showError("Failed to connect to the server.");
-            } finally {
-                setAiLoading(false);
             }
-        });
 
-        function setLoading(isLoading) {
-            btn.disabled = isLoading;
-            loader.style.display = isLoading ? 'block' : 'none';
-            btnText.style.display = isLoading ? 'none' : 'block';
-            errorDiv.style.display = 'none';
+            // Normalize bins for PDF comparison
+            const totalCount = numericData.length;
+            const densityBins = bins.map(count => count / (totalCount * binWidth));
+
+            // 2. Prepare Normal Curve Data
+            // Range: Mean +/- 3.5 stdevs for a good visual fit
+            const start = mean - 3.5 * stdDev;
+            const end = mean + 3.5 * stdDev;
+            const curveLabels = [];
+            const curveData = [];
+            const steps = 50; // Number of points to plot the curve
+            const stepSize = (end - start) / steps;
+
+            for (let i = 0; i <= steps; i++) {
+                const x = start + i * stepSize;
+                // PDF Formula: (1 / (std * sqrt(2*pi))) * e^(-0.5 * ((x - mean)/std)^2)
+                const exponent = -0.5 * Math.pow((x - mean) / stdDev, 2);
+                const y = (1 / (stdDev * Math.sqrt(2 * Math.PI))) * Math.exp(exponent);
+                curveLabels.push(x.toFixed(2));
+                curveData.push(y);
+            }
+
+            // Clean up previous chart instance if exists
+            if (myChart) {
+                myChart.destroy();
+            }
+
+            myChart = new Chart(ctx, {
+                data: {
+                    labels: curveLabels, // Use curve labels as the base for x-axis
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Theoretical Normal Curve',
+                            data: curveData,
+                            borderColor: '#d946ef', // accent-secondary
+                            borderWidth: 3,
+                            fill: false,
+                            pointRadius: 0, // smooth curve
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Actual Data Density',
+                            // Map histogram bins to the curve labels' x-values
+                            data: curveLabels.map(cl => {
+                                const val = parseFloat(cl);
+                                // Find which bin this x-value falls into
+                                const binIdx = Math.floor((val - min) / binWidth);
+                                return (binIdx >= 0 && binIdx < densityBins.length) ? densityBins[binIdx] : 0;
+                            }),
+                            backgroundColor: 'rgba(14, 165, 233, 0.3)', // accent-primary with transparency
+                            borderColor: 'rgba(14, 165, 233, 0.8)',
+                            borderWidth: 1,
+                            barPercentage: 1.0, // Make bars touch
+                            categoryPercentage: 1.0, // Make bars touch
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            title: { display: true, text: 'Density', color: '#94a3b8' }
+                        },
+                        x: {
+                            ticks: { color: '#94a3b8', maxTicksLimit: 10 },
+                            grid: { color: 'rgba(255,255,255,0.05)' }
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#f8fafc' } },
+                        tooltip: { mode: 'index', intersect: false } // Show tooltips for both datasets
+                    }
+                }
+            });
         }
-
-        function setAiLoading(isLoading) {
-            aiBtn.disabled = isLoading;
-            aiLoader.style.display = isLoading ? 'block' : 'none';
-            aiBtnText.style.display = isLoading ? 'none' : 'block';
-            if (isLoading) aiResult.style.display = 'none';
-        }
-
-        function showResult(stats) {
-            statsGrid.style.display = 'grid';
-
-            meanVal.textContent = stats.mean !== null ? stats.mean.toFixed(2) : "N/A";
-            medianVal.textContent = stats.median !== null ? stats.median.toFixed(2) : "N/A";
-            modeVal.textContent = stats.modes && stats.modes.length > 0 ? stats.modes.join(', ') : "N/A";
-            stdDevVal.textContent = stats.std_dev !== null ? stats.std_dev.toFixed(3) : "N/A";
-            sizeVal.textContent = stats.size;
-
-            errorDiv.style.display = 'none';
-        }
-
-        function showError(msg) {
-            statsGrid.style.display = 'none';
-            errorDiv.style.display = 'block';
-            errorDiv.textContent = msg;
-        }
-
-        // Clear error on input
-        input.addEventListener('input', () => {
-            errorDiv.style.display = 'none';
-        });
     </script>
 </body>
 

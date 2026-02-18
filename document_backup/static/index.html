@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistical Analysis Toolkit</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --button-hover: #0ea5e9;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-primary);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .results {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #0f172a;
+            border-radius: 8px;
+            text-align: left;
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Stats Toolkit</h1>
+        <p>Advanced statistical analysis with AI insights</p>
+
+        <div class="input-group">
+            <label>Add 1d or 2d array</label>
+            <input type="text" id="dataInput" placeholder="e.g. 1, 2, 2, 3, 5, 8">
+        </div>
+
+        <div class="input-group">
+            <label>Ask a Question (Optional)</label>
+            <input type="text" id="promptInput" placeholder="e.g. What is the mode?">
+        </div>
+
+        <button onclick="analyzeData()">Analyze</button>
+
+        <div id="results" class="results">
+            <!-- Results will appear here -->
+        </div>
+    </div>
+
+    <script>
+        async function analyzeData() {
+            const dataRaw = document.getElementById('dataInput').value;
+            const prompt = document.getElementById('promptInput').value;
+            const resultsDiv = document.getElementById('results');
+
+            if (!dataRaw.trim()) {
+                alert("Please enter some data.");
+                return;
+            }
+
+            const data = dataRaw.split(',').map(s => {
+                const num = parseFloat(s.trim());
+                return isNaN(num) ? s.trim() : num;
+            });
+
+            resultsDiv.innerHTML = '<p style="text-align:center">Processing...</p>';
+            resultsDiv.classList.add('active');
+
+            try {
+                let html = '<h3>Results</h3>';
+
+                // 1. Get Stats
+                const statsRes = await fetch('/api/stats', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data })
+                });
+
+                if (statsRes.ok) {
+                    const stats = await statsRes.json();
+                    html += `
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                            <div><small>Mean</small><br><strong>${stats.mean !== null ? stats.mean.toFixed(2) : 'N/A'}</strong></div>
+                            <div><small>Median</small><br><strong>${stats.median !== null ? stats.median.toFixed(2) : 'N/A'}</strong></div>
+                            <div><small>Std Dev</small><br><strong>${stats.std_dev !== null ? stats.std_dev.toFixed(2) : 'N/A'}</strong></div>
+                            <div><small>Modes</small><br><strong>${stats.modes ? stats.modes.join(', ') : 'N/A'}</strong></div>
+                        </div>
+                    `;
+                }
+
+                // 2. Query (if prompt exists)
+                if (prompt.trim()) {
+                    const queryRes = await fetch('/api/query', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ data, prompt })
+                    });
+
+                    if (queryRes.ok) {
+                        const queryData = await queryRes.json();
+                        html += `
+                            <div style="background: rgba(56, 189, 248, 0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--accent-primary);">
+                                <small style="color: var(--accent-primary)">AI Insight</small>
+                                <p style="margin: 0.5rem 0 0 0; color: white;">${queryData.answer}</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                resultsDiv.innerHTML = html;
+
+            } catch (err) {
+                resultsDiv.innerHTML = `<p style="color: #ef4444">Error: ${err.message}</p>`;
+            }
+        }
+    </script>
+</body>
+
+</html>
